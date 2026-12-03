@@ -25,7 +25,7 @@ namespace libredte\lib\Core\Package\Billing\Component\Document\Abstract;
 use Derafu\Array\ArrayReader;
 use Derafu\Array\ArrayWriter;
 use Derafu\Backbone\Abstract\AbstractStrategy;
-use Derafu\Date\Support\DateParser;
+use Derafu\Date\Service\Notation\HtmlDateNotation;
 use Derafu\Repository\Contract\RepositoryManagerInterface;
 use libredte\lib\Core\Package\Billing\Component\Document\Contract\BatchProcessorStrategyInterface;
 use libredte\lib\Core\Package\Billing\Component\Document\Contract\DocumentBatchInterface;
@@ -155,9 +155,11 @@ abstract class AbstractSpreadsheetBatchProcessorStrategy extends AbstractStrateg
      * Constructor de la estrategia con sus dependencias.
      *
      * @param RepositoryManagerInterface $repositoryManager
+     * @param HtmlDateNotation $dateNotation Notación AAAA-MM-DD de las fechas.
      */
     public function __construct(
-        private RepositoryManagerInterface $repositoryManager
+        private RepositoryManagerInterface $repositoryManager,
+        private HtmlDateNotation $dateNotation
     ) {
     }
 
@@ -288,7 +290,7 @@ abstract class AbstractSpreadsheetBatchProcessorStrategy extends AbstractStrateg
             return null;
         }
 
-        if (DateParser::reformat($date, 'Y-m-d') === null) {
+        if (!$this->dateNotation->isValid($date)) {
             throw new BatchProcessorException([
                 'The date {date} of the field {field} must be in YYYY-MM-DD format.',
                 'date' => $date,
@@ -866,7 +868,7 @@ abstract class AbstractSpreadsheetBatchProcessorStrategy extends AbstractStrateg
         }
 
         $fchRef = trim((string) ($referencia[2] ?? ''));
-        if ($fchRef === '' || DateParser::reformat($fchRef, 'Y-m-d') === null) {
+        if ($fchRef === '' || !$this->dateNotation->isValid($fchRef)) {
             throw new BatchProcessorException(
                 'The reference document date must be in YYYY-MM-DD format.'
             );

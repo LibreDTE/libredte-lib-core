@@ -211,7 +211,16 @@ services:
         class: libredte\lib\Core\Package\Billing\Component\Document\Worker\Normalizer\Strategy\NotaDebitoExportacionNormalizerStrategy
 
     # Jobs of the "billing.document.dispatcher" worker.
-    libredte\lib\Core\Package\Billing\Component\Document\Worker\Dispatcher\Job\ValidateEnvelopeJob: ~
+    libredte\lib\Core\Package\Billing\Component\Document\Worker\Dispatcher\Job\ValidateEnvelopeJob:
+        arguments:
+            $timestampNotation: '@libredte.lib.core.notation.envelope_timestamp'
+
+    # Notation of the date and time that the SII writes in the cover of the
+    # envelope (TmstFirmaEnv).
+    libredte.lib.core.notation.envelope_timestamp:
+        class: Derafu\Date\Service\Notation\FormatNotation
+        arguments:
+            $format: 'Y-m-d\TH:i:s'
 
     # Jobs of the "billing.document.normalizer" worker.
     libredte\lib\Core\Package\Billing\Component\Document\Worker\Normalizer\Job\NormalizeBoletaAfectaJob: ~

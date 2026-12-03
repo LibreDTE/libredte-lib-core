@@ -26,8 +26,11 @@ use DateTimeImmutable;
 use Derafu\Backbone\Abstract\AbstractJob;
 use Derafu\Backbone\Attribute\Job;
 use Derafu\Backbone\Contract\JobInterface;
+use Derafu\Date\Contract\NotationFormatterInterface;
+use Derafu\Date\Contract\NotationParserInterface;
 use Derafu\Date\Exception\InvalidDateException;
-use Derafu\Date\Support\DateParser;
+use Derafu\Date\Service\DateContext;
+use Derafu\Date\Service\Notation\HtmlDateNotation;
 use Derafu\L10n\Cl\Rut\Rut;
 use Derafu\Translation\Exception\Runtime\TranslatableUnexpectedValueException as UnexpectedValueException;
 use Derafu\Xml\Contract\XmlDocumentInterface;
@@ -58,6 +61,22 @@ class ValidateEnvelopeJob extends AbstractJob implements JobInterface
      * @var list<string>
      */
     private const RUT_TAGS = ['RutEmisor', 'RutEnvia', 'RutReceptor'];
+
+    /**
+     * Constructor del job con sus dependencias.
+     *
+     * @param HtmlDateNotation $dateNotation Notación AAAA-MM-DD de la fecha de
+     * la resolución.
+     * @param NotationParserInterface&NotationFormatterInterface $timestampNotation
+     * Notación AAAA-MM-DDTHH:MM:SS de la fecha y hora de la firma del sobre.
+     * @param DateContext $dateContext Zona horaria en que se leen las fechas.
+     */
+    public function __construct(
+        private HtmlDateNotation $dateNotation,
+        private NotationParserInterface&NotationFormatterInterface $timestampNotation,
+        private DateContext $dateContext
+    ) {
+    }
 
     /**
      * Valida los datos del sobre.
@@ -116,8 +135,8 @@ class ValidateEnvelopeJob extends AbstractJob implements JobInterface
         $resolution = $reader->requireString('//Caratula/FchResol');
         $signature = $reader->requireString('//Caratula/TmstFirmaEnv');
 
-        $resolutionDate = $this->parseDate($resolution, 'Y-m-d', 'FchResol');
-        $signatureDate = $this->parseDate($signature, 'Y-m-d\TH:i:s', 'TmstFirmaEnv');
+        $resolutionDate = $this->parseDate($resolution, $this->dateNotation, 'FchResol');
+        $signatureDate = $this->parseDate($signature, $this->timestampNotation, 'TmstFirmaEnv');
 
         // La fecha de la firma se compara al inicio del día: la resolución
         // puede ser del mismo día en que se firma el sobre.
@@ -135,15 +154,19 @@ class ValidateEnvelopeJob extends AbstractJob implements JobInterface
      * formato indicado (con todos sus dígitos).
      *
      * @param string $value Texto de la fecha.
-     * @param string $format Formato en que debe estar escrita.
+     * @param NotationParserInterface&NotationFormatterInterface $notation
+     * Notación en que debe estar escrita.
      * @param string $tag Tag de la carátula, para el mensaje de error.
      * @return DateTimeImmutable
      * @throws DispatcherException Si no es una fecha válida en el formato.
      */
-    private function parseDate(string $value, string $format, string $tag): DateTimeImmutable
-    {
+    private function parseDate(
+        string $value,
+        NotationParserInterface&NotationFormatterInterface $notation,
+        string $tag
+    ): DateTimeImmutable {
         try {
-            $date = DateParser::parseStrict($value, $format);
+            $date = $notation->parse($value, $this->dateContext);
         } catch (InvalidDateException $e) {
             throw new DispatcherException([
                 'The date {date} in the envelope cover tag {tag} is not valid. {detail}',
@@ -153,13 +176,13 @@ class ValidateEnvelopeJob extends AbstractJob implements JobInterface
             ], previous: $e);
         }
 
-        // `parseStrict()` acepta campos con menos dígitos (`2014-8-22`).
-        if ($date->format($format) !== $value) {
+        // Una notación de formato acepta campos con menos dígitos (`2014-8-22`).
+        if ($notation->format($date) !== $value) {
             throw new DispatcherException([
                 'The date {date} in the envelope cover tag {tag} is not valid. {detail}',
                 'date' => $value,
                 'tag' => $tag,
-                'detail' => $date->format($format),
+                'detail' => $notation->format($date),
             ]);
         }
 

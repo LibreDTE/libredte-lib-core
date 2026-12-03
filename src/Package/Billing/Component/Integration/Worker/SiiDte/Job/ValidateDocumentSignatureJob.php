@@ -25,7 +25,8 @@ namespace libredte\lib\Core\Package\Billing\Component\Integration\Worker\SiiDte\
 use Derafu\Backbone\Abstract\AbstractJob;
 use Derafu\Backbone\Attribute\Job;
 use Derafu\Backbone\Contract\JobInterface;
-use Derafu\Date\Support\DateParser;
+use Derafu\Date\Service\DateContext;
+use Derafu\Date\Service\Notation\HtmlDateNotation;
 use Derafu\L10n\Cl\Rut\Rut;
 use Derafu\Xml\Contract\XmlServiceInterface;
 use libredte\lib\Core\Package\Billing\Component\Integration\Contract\SiiLazyWorkerInterface;
@@ -46,7 +47,9 @@ class ValidateDocumentSignatureJob extends AbstractJob implements JobInterface
 {
     public function __construct(
         private SiiLazyWorkerInterface $siiLazyWorker,
-        private XmlServiceInterface $xmlService
+        private XmlServiceInterface $xmlService,
+        private HtmlDateNotation $dateNotation,
+        private DateContext $dateContext
     ) {
     }
 
@@ -90,13 +93,13 @@ class ValidateDocumentSignatureJob extends AbstractJob implements JobInterface
         [$rutRecipient, $dvRecipient] = Rut::toArray($recipient);
 
         // Validar fecha y convertir al formato del SII.
-        $dateSii = DateParser::reformat($date, 'dmY');
-        if ($dateSii === null) {
+        if (!$this->dateNotation->isValid($date)) {
             throw new ValidateDocumentSignatureException([
                 'Document date {date} is not valid; it must be in YYYY-MM-DD format.',
                 'date' => $date,
             ]);
         }
+        $dateSii = $this->dateNotation->parse($date, $this->dateContext)->format('dmY');
 
         // Obtener el token asociado al certificado digital.
         $token = $this->siiLazyWorker->authenticate($request);

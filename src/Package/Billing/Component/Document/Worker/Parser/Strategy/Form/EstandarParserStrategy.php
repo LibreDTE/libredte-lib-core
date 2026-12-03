@@ -27,7 +27,7 @@ use Derafu\Array\ArrayReader;
 use Derafu\Array\Exception\ArrayException;
 use Derafu\Backbone\Abstract\AbstractStrategy;
 use Derafu\Backbone\Attribute\Strategy;
-use Derafu\Date\Support\DateParser;
+use Derafu\Date\Service\Notation\HtmlDateNotation;
 use Derafu\Repository\Contract\RepositoryManagerInterface;
 use Derafu\Value\ValueType;
 use libredte\lib\Core\Package\Billing\Component\Document\Contract\ParserStrategyInterface;
@@ -49,9 +49,11 @@ class EstandarParserStrategy extends AbstractStrategy implements ParserStrategyI
      * Constructor de la estrategia con sus dependencias.
      *
      * @param RepositoryManagerInterface $repositoryManager
+     * @param HtmlDateNotation $dateNotation Notación AAAA-MM-DD de las fechas.
      */
     public function __construct(
-        private RepositoryManagerInterface $repositoryManager
+        private RepositoryManagerInterface $repositoryManager,
+        private HtmlDateNotation $dateNotation
     ) {
     }
 
@@ -203,7 +205,7 @@ class EstandarParserStrategy extends AbstractStrategy implements ParserStrategyI
             return;
         }
 
-        if (!is_string($date) || DateParser::reformat($date, 'Y-m-d') === null) {
+        if (!is_string($date) || !$this->dateNotation->isValid($date)) {
             throw new ParserException([
                 'The date {date} of the field {field} must be in YYYY-MM-DD format.',
                 'date' => is_scalar($date) ? (string) $date : get_debug_type($date),
