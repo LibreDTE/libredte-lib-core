@@ -1831,6 +1831,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/libredte-lib-Core-Package-Billing-Component-Document-Abstract-AbstractSpreadsheetBatchProcessorStrategy.html#property_repositoryManager"
         },                {
+            "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Document\\Abstract\\AbstractSpreadsheetBatchProcessorStrategy\u003A\u003A\u0024dateNotation",
+            "name": "dateNotation",
+            "summary": "",
+            "url": "classes/libredte-lib-Core-Package-Billing-Component-Document-Abstract-AbstractSpreadsheetBatchProcessorStrategy.html#property_dateNotation"
+        },                {
             "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Document\\Abstract\\AbstractValidatorStrategy",
             "name": "AbstractValidatorStrategy",
             "summary": "Clase\u0020abstracta\u0020\u0028base\u0029\u0020para\u0020las\u0020estrategias\u0020de\u0020validaci\u00F3n\u0020de\u0020documentos\ntributarios.",
@@ -5601,6 +5606,11 @@ Search.appendIndex(
             "summary": "Valida\u0020los\u0020datos\u0020del\u0020sobre\u0020de\u0020documentos\u0020tributarios\u0020electr\u00F3nicos.",
             "url": "classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html"
         },                {
+            "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Document\\Worker\\Dispatcher\\Job\\ValidateEnvelopeJob\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "Constructor\u0020del\u0020job\u0020con\u0020sus\u0020dependencias.",
+            "url": "classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method___construct"
+        },                {
             "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Document\\Worker\\Dispatcher\\Job\\ValidateEnvelopeJob\u003A\u003Aexecute\u0028\u0029",
             "name": "execute",
             "summary": "Valida\u0020los\u0020datos\u0020del\u0020sobre.",
@@ -5630,6 +5640,21 @@ Search.appendIndex(
             "name": "RUT_TAGS",
             "summary": "Tags\u0020de\u0020la\u0020car\u00E1tula\u0020que\u0020contienen\u0020un\u0020RUT.",
             "url": "classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#constant_RUT_TAGS"
+        },                {
+            "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Document\\Worker\\Dispatcher\\Job\\ValidateEnvelopeJob\u003A\u003A\u0024dateNotation",
+            "name": "dateNotation",
+            "summary": "",
+            "url": "classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#property_dateNotation"
+        },                {
+            "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Document\\Worker\\Dispatcher\\Job\\ValidateEnvelopeJob\u003A\u003A\u0024timestampNotation",
+            "name": "timestampNotation",
+            "summary": "",
+            "url": "classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#property_timestampNotation"
+        },                {
+            "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Document\\Worker\\Dispatcher\\Job\\ValidateEnvelopeJob\u003A\u003A\u0024dateContext",
+            "name": "dateContext",
+            "summary": "",
+            "url": "classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#property_dateContext"
         },                {
             "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Document\\Worker\\DispatcherWorker",
             "name": "DispatcherWorker",
@@ -6865,6 +6890,11 @@ Search.appendIndex(
             "name": "repositoryManager",
             "summary": "",
             "url": "classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Parser-Strategy-Form-EstandarParserStrategy.html#property_repositoryManager"
+        },                {
+            "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Document\\Worker\\Parser\\Strategy\\Form\\EstandarParserStrategy\u003A\u003A\u0024dateNotation",
+            "name": "dateNotation",
+            "summary": "",
+            "url": "classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Parser-Strategy-Form-EstandarParserStrategy.html#property_dateNotation"
         },                {
             "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Document\\Worker\\ParserWorker",
             "name": "ParserWorker",
@@ -11611,6 +11641,16 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/libredte-lib-Core-Package-Billing-Component-Integration-Worker-SiiDte-Job-ValidateDocumentJob.html#property_xmlService"
         },                {
+            "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Integration\\Worker\\SiiDte\\Job\\ValidateDocumentJob\u003A\u003A\u0024dateNotation",
+            "name": "dateNotation",
+            "summary": "",
+            "url": "classes/libredte-lib-Core-Package-Billing-Component-Integration-Worker-SiiDte-Job-ValidateDocumentJob.html#property_dateNotation"
+        },                {
+            "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Integration\\Worker\\SiiDte\\Job\\ValidateDocumentJob\u003A\u003A\u0024dateContext",
+            "name": "dateContext",
+            "summary": "",
+            "url": "classes/libredte-lib-Core-Package-Billing-Component-Integration-Worker-SiiDte-Job-ValidateDocumentJob.html#property_dateContext"
+        },                {
             "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Integration\\Worker\\SiiDte\\Job\\ValidateDocumentSignatureJob",
             "name": "ValidateDocumentSignatureJob",
             "summary": "Clase\u0020para\u0020el\u0020env\u00EDo\u0020de\u0020documentos\u0020al\u0020SII.",
@@ -11635,6 +11675,16 @@ Search.appendIndex(
             "name": "xmlService",
             "summary": "",
             "url": "classes/libredte-lib-Core-Package-Billing-Component-Integration-Worker-SiiDte-Job-ValidateDocumentSignatureJob.html#property_xmlService"
+        },                {
+            "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Integration\\Worker\\SiiDte\\Job\\ValidateDocumentSignatureJob\u003A\u003A\u0024dateNotation",
+            "name": "dateNotation",
+            "summary": "",
+            "url": "classes/libredte-lib-Core-Package-Billing-Component-Integration-Worker-SiiDte-Job-ValidateDocumentSignatureJob.html#property_dateNotation"
+        },                {
+            "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Integration\\Worker\\SiiDte\\Job\\ValidateDocumentSignatureJob\u003A\u003A\u0024dateContext",
+            "name": "dateContext",
+            "summary": "",
+            "url": "classes/libredte-lib-Core-Package-Billing-Component-Integration-Worker-SiiDte-Job-ValidateDocumentSignatureJob.html#property_dateContext"
         },                {
             "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Integration\\Worker\\SiiDteWorker",
             "name": "SiiDteWorker",
