@@ -5626,10 +5626,10 @@ Search.appendIndex(
             "summary": "Valida\u0020que\u0020la\u0020fecha\u0020de\u0020la\u0020resoluci\u00F3n\u0020no\u0020sea\u0020posterior\u0020a\u0020la\u0020fecha\u0020de\u0020la\nfirma\u0020del\u0020sobre.",
             "url": "classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_validateResolutionDate"
         },                {
-            "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Document\\Worker\\Dispatcher\\Job\\ValidateEnvelopeJob\u003A\u003AparseDate\u0028\u0029",
-            "name": "parseDate",
-            "summary": "Lee\u0020una\u0020fecha\u0020de\u0020la\u0020car\u00E1tula,\u0020que\u0020debe\u0020estar\u0020escrita\u0020exactamente\u0020en\u0020el\nformato\u0020indicado\u0020\u0028con\u0020todos\u0020sus\u0020d\u00EDgitos\u0029.",
-            "url": "classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_parseDate"
+            "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Document\\Worker\\Dispatcher\\Job\\ValidateEnvelopeJob\u003A\u003AparseDay\u0028\u0029",
+            "name": "parseDay",
+            "summary": "Lee\u0020el\u0020d\u00EDa\u0020de\u0020una\u0020fecha\u0020de\u0020la\u0020car\u00E1tula,\u0020que\u0020debe\u0020estar\u0020escrita\nexactamente\u0020en\u0020la\u0020notaci\u00F3n\u0020indicada\u0020\u0028con\u0020todos\u0020sus\u0020d\u00EDgitos\u0029.",
+            "url": "classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_parseDay"
         },                {
             "fqsen": "\\libredte\\lib\\Core\\Package\\Billing\\Component\\Document\\Worker\\Dispatcher\\Job\\ValidateEnvelopeJob\u003A\u003AvalidateSubTotals\u0028\u0029",
             "name": "validateSubTotals",

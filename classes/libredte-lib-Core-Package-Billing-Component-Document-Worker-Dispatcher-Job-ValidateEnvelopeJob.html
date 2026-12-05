@@ -261,7 +261,7 @@ coincide con la cantidad de documentos del sobre.</li>
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#property_timestampNotation">$timestampNotation</a>
     <span>
-                        &nbsp;: <abbr title="\Derafu\Date\Contract\NotationParserInterface">NotationParserInterface</abbr>|<abbr title="\Derafu\Date\Contract\NotationFormatterInterface">NotationFormatterInterface</abbr>            </span>
+                        &nbsp;: <abbr title="\Derafu\Date\Service\Notation\Iso8601LocalDateTimeNotation">Iso8601LocalDateTimeNotation</abbr>            </span>
 </dt>
 
     </dl>
@@ -287,12 +287,12 @@ coincide con la cantidad de documentos del sobre.</li>
 <dd>Valida los datos del sobre.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
-    <a class="" href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_parseDate">parseDate()</a>
+    <a class="" href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_parseDay">parseDay()</a>
     <span>
-                                &nbsp;: <abbr title="\DateTimeImmutable">DateTimeImmutable</abbr>    </span>
+                                &nbsp;: <abbr title="\Derafu\Date\ValueObject\Day">Day</abbr>    </span>
 </dt>
-<dd>Lee una fecha de la carátula, que debe estar escrita exactamente en el
-formato indicado (con todos sus dígitos).</dd>
+<dd>Lee el día de una fecha de la carátula, que debe estar escrita
+exactamente en la notación indicada (con todos sus dígitos).</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_validateResolutionDate">validateResolutionDate()</a>
@@ -467,7 +467,7 @@ carátula coincida con la cantidad de documentos del sobre.</dd>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type"><abbr title="\Derafu\Date\Contract\NotationParserInterface">NotationParserInterface</abbr>|<abbr title="\Derafu\Date\Contract\NotationFormatterInterface">NotationFormatterInterface</abbr></span>
+            <span class="phpdocumentor-signature__type"><abbr title="\Derafu\Date\Service\Notation\Iso8601LocalDateTimeNotation">Iso8601LocalDateTimeNotation</abbr></span>
     <span class="phpdocumentor-signature__name">$timestampNotation</span>
     </code>
 
@@ -509,7 +509,7 @@ carátula coincida con la cantidad de documentos del sobre.</dd>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Derafu\Date\Service\Notation\HtmlDateNotation">HtmlDateNotation</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dateNotation</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Derafu\Date\Contract\NotationParserInterface">NotationParserInterface</abbr>|<abbr title="\Derafu\Date\Contract\NotationFormatterInterface">NotationFormatterInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$timestampNotation</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Derafu\Date\Service\DateContext">DateContext</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dateContext</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Derafu\Date\Service\Notation\HtmlDateNotation">HtmlDateNotation</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dateNotation</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Derafu\Date\Service\Notation\Iso8601LocalDateTimeNotation">Iso8601LocalDateTimeNotation</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$timestampNotation</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Derafu\Date\Service\DateContext">DateContext</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dateContext</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -529,10 +529,11 @@ la resolución.</p>
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$timestampNotation</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Derafu\Date\Contract\NotationParserInterface">NotationParserInterface</abbr>|<abbr title="\Derafu\Date\Contract\NotationFormatterInterface">NotationFormatterInterface</abbr></span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Derafu\Date\Service\Notation\Iso8601LocalDateTimeNotation">Iso8601LocalDateTimeNotation</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Notación AAAA-MM-DDTHH:MM:SS de la fecha y hora de la firma del sobre.</p>
+                    <section class="phpdocumentor-description"><p>Notación
+AAAA-MM-DDTHH:MM:SS de la fecha y hora de la firma del sobre.</p>
 </section>
 
             </dd>
@@ -541,7 +542,7 @@ la resolución.</p>
                 : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Derafu\Date\Service\DateContext">DateContext</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Zona horaria en que se leen las fechas.</p>
+                    <section class="phpdocumentor-description"><p>Contexto con que se leen las fechas.</p>
 </section>
 
             </dd>
@@ -622,24 +623,24 @@ la resolución.</p>
             -private
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_parseDate">
-        parseDate()
-        <a href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_parseDate" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_parseDay">
+        parseDay()
+        <a href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_parseDay" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Package/Billing/Component/Document/Worker/Dispatcher/Job/ValidateEnvelopeJob.php"><a href="files/src-package-billing-component-document-worker-dispatcher-job-validateenvelopejob.html"><abbr title="src/Package/Billing/Component/Document/Worker/Dispatcher/Job/ValidateEnvelopeJob.php">ValidateEnvelopeJob.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">163</span>
+    <span class="phpdocumentor-element-found-in__line">162</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Lee una fecha de la carátula, que debe estar escrita exactamente en el
-formato indicado (con todos sus dígitos).</p>
+        <p class="phpdocumentor-summary">Lee el día de una fecha de la carátula, que debe estar escrita
+exactamente en la notación indicada (con todos sus dígitos).</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">parseDate</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$value</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Derafu\Date\Contract\NotationParserInterface">NotationParserInterface</abbr>|<abbr title="\Derafu\Date\Contract\NotationFormatterInterface">NotationFormatterInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$notation</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$tag</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\DateTimeImmutable">DateTimeImmutable</abbr></span></code>
+                    <span class="phpdocumentor-signature__name">parseDay</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$value</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Derafu\Date\Service\Notation\HtmlDateNotation">HtmlDateNotation</abbr>|<abbr title="\Derafu\Date\Service\Notation\Iso8601LocalDateTimeNotation">Iso8601LocalDateTimeNotation</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$notation</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$tag</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Derafu\Date\ValueObject\Day">Day</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -658,10 +659,11 @@ formato indicado (con todos sus dígitos).</p>
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$notation</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Derafu\Date\Contract\NotationParserInterface">NotationParserInterface</abbr>|<abbr title="\Derafu\Date\Contract\NotationFormatterInterface">NotationFormatterInterface</abbr></span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Derafu\Date\Service\Notation\HtmlDateNotation">HtmlDateNotation</abbr>|<abbr title="\Derafu\Date\Service\Notation\Iso8601LocalDateTimeNotation">Iso8601LocalDateTimeNotation</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Notación en que debe estar escrita.</p>
+                    <section class="phpdocumentor-description"><p>Notación
+en que debe estar escrita.</p>
 </section>
 
             </dd>
@@ -677,9 +679,9 @@ formato indicado (con todos sus dígitos).</p>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="method_parseDate_tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_parseDay_tags">
         Tags
-        <a href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_parseDate_tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_parseDay_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
@@ -688,7 +690,7 @@ formato indicado (con todos sus dígitos).</p>
             </dt>
                             <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><a href="classes/libredte-lib-Core-Package-Billing-Component-Document-Exception-DispatcherException.html"><abbr title="\libredte\lib\Core\Package\Billing\Component\Document\Exception\DispatcherException">DispatcherException</abbr></a></span>
-                                                                                        <section class="phpdocumentor-description"><p>Si no es una fecha válida en el formato.</p>
+                                                                                        <section class="phpdocumentor-description"><p>Si no es una fecha válida en la notación.</p>
 </section>
 
                                     </dd>
@@ -698,7 +700,7 @@ formato indicado (con todos sus dígitos).</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\DateTimeImmutable">DateTimeImmutable</abbr></span>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\Derafu\Date\ValueObject\Day">Day</abbr></span>
             </section>
 
 </article>
@@ -716,7 +718,7 @@ formato indicado (con todos sus dígitos).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Package/Billing/Component/Document/Worker/Dispatcher/Job/ValidateEnvelopeJob.php"><a href="files/src-package-billing-component-document-worker-dispatcher-job-validateenvelopejob.html"><abbr title="src/Package/Billing/Component/Document/Worker/Dispatcher/Job/ValidateEnvelopeJob.php">ValidateEnvelopeJob.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">133</span>
+    <span class="phpdocumentor-element-found-in__line">134</span>
 
     </aside>
 
@@ -731,7 +733,8 @@ firma del sobre.</p>
         </div>
     
         <section class="phpdocumentor-description"><p>Se compara con la fecha de la firma y no con la fecha actual para que el
-resultado no dependa del momento en que se valida el sobre.</p>
+resultado no dependa del momento en que se valida el sobre. La
+resolución puede ser del mismo día en que se firma el sobre.</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -838,7 +841,7 @@ resultado no dependa del momento en que se valida el sobre.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Package/Billing/Component/Document/Worker/Dispatcher/Job/ValidateEnvelopeJob.php"><a href="files/src-package-billing-component-document-worker-dispatcher-job-validateenvelopejob.html"><abbr title="src/Package/Billing/Component/Document/Worker/Dispatcher/Job/ValidateEnvelopeJob.php">ValidateEnvelopeJob.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">200</span>
+    <span class="phpdocumentor-element-found-in__line">189</span>
 
     </aside>
 
@@ -924,7 +927,7 @@ carátula coincida con la cantidad de documentos del sobre.</p>
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method___construct">__construct()</a></li>
                                             <li class=""><a href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_execute">execute()</a></li>
-                                            <li class=""><a href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_parseDate">parseDate()</a></li>
+                                            <li class=""><a href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_parseDay">parseDay()</a></li>
                                             <li class=""><a href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_validateResolutionDate">validateResolutionDate()</a></li>
                                             <li class=""><a href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_validateRuts">validateRuts()</a></li>
                                             <li class=""><a href="classes/libredte-lib-Core-Package-Billing-Component-Document-Worker-Dispatcher-Job-ValidateEnvelopeJob.html#method_validateSubTotals">validateSubTotals()</a></li>
