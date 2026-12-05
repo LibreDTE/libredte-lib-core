@@ -22,15 +22,15 @@ declare(strict_types=1);
 
 namespace libredte\lib\Core\Package\Billing\Component\Document\Worker\Dispatcher\Job;
 
-use DateTimeImmutable;
 use Derafu\Backbone\Abstract\AbstractJob;
 use Derafu\Backbone\Attribute\Job;
 use Derafu\Backbone\Contract\JobInterface;
-use Derafu\Date\Contract\NotationFormatterInterface;
-use Derafu\Date\Contract\NotationParserInterface;
 use Derafu\Date\Exception\InvalidDateException;
 use Derafu\Date\Service\DateContext;
 use Derafu\Date\Service\Notation\HtmlDateNotation;
+use Derafu\Date\Service\Notation\Iso8601LocalDateTimeNotation;
+use Derafu\Date\ValueObject\Day;
+use Derafu\Date\ValueObject\DayTime;
 use Derafu\L10n\Cl\Rut\Rut;
 use Derafu\Translation\Exception\Runtime\TranslatableUnexpectedValueException as UnexpectedValueException;
 use Derafu\Xml\Contract\XmlDocumentInterface;
@@ -67,13 +67,13 @@ class ValidateEnvelopeJob extends AbstractJob implements JobInterface
      *
      * @param HtmlDateNotation $dateNotation Notación AAAA-MM-DD de la fecha de
      * la resolución.
-     * @param NotationParserInterface&NotationFormatterInterface $timestampNotation
-     * Notación AAAA-MM-DDTHH:MM:SS de la fecha y hora de la firma del sobre.
-     * @param DateContext $dateContext Zona horaria en que se leen las fechas.
+     * @param Iso8601LocalDateTimeNotation $timestampNotation Notación
+     * AAAA-MM-DDTHH:MM:SS de la fecha y hora de la firma del sobre.
+     * @param DateContext $dateContext Contexto con que se leen las fechas.
      */
     public function __construct(
         private HtmlDateNotation $dateNotation,
-        private NotationParserInterface&NotationFormatterInterface $timestampNotation,
+        private Iso8601LocalDateTimeNotation $timestampNotation,
         private DateContext $dateContext
     ) {
     }
@@ -124,7 +124,8 @@ class ValidateEnvelopeJob extends AbstractJob implements JobInterface
      * firma del sobre.
      *
      * Se compara con la fecha de la firma y no con la fecha actual para que el
-     * resultado no dependa del momento en que se valida el sobre.
+     * resultado no dependa del momento en que se valida el sobre. La
+     * resolución puede ser del mismo día en que se firma el sobre.
      *
      * @param XPathReader $reader
      * @return void
@@ -135,12 +136,10 @@ class ValidateEnvelopeJob extends AbstractJob implements JobInterface
         $resolution = $reader->requireString('//Caratula/FchResol');
         $signature = $reader->requireString('//Caratula/TmstFirmaEnv');
 
-        $resolutionDate = $this->parseDate($resolution, $this->dateNotation, 'FchResol');
-        $signatureDate = $this->parseDate($signature, $this->timestampNotation, 'TmstFirmaEnv');
+        $resolutionDay = $this->parseDay($resolution, $this->dateNotation, 'FchResol');
+        $signatureDay = $this->parseDay($signature, $this->timestampNotation, 'TmstFirmaEnv');
 
-        // La fecha de la firma se compara al inicio del día: la resolución
-        // puede ser del mismo día en que se firma el sobre.
-        if ($resolutionDate > $signatureDate->setTime(0, 0)) {
+        if ($resolutionDay->isAfter($signatureDay)) {
             throw new DispatcherException([
                 'The resolution date {resolution} of the envelope cover is later than the signing date {signature}.',
                 'resolution' => $resolution,
@@ -150,21 +149,21 @@ class ValidateEnvelopeJob extends AbstractJob implements JobInterface
     }
 
     /**
-     * Lee una fecha de la carátula, que debe estar escrita exactamente en el
-     * formato indicado (con todos sus dígitos).
+     * Lee el día de una fecha de la carátula, que debe estar escrita
+     * exactamente en la notación indicada (con todos sus dígitos).
      *
      * @param string $value Texto de la fecha.
-     * @param NotationParserInterface&NotationFormatterInterface $notation
-     * Notación en que debe estar escrita.
+     * @param HtmlDateNotation|Iso8601LocalDateTimeNotation $notation Notación
+     * en que debe estar escrita.
      * @param string $tag Tag de la carátula, para el mensaje de error.
-     * @return DateTimeImmutable
-     * @throws DispatcherException Si no es una fecha válida en el formato.
+     * @return Day
+     * @throws DispatcherException Si no es una fecha válida en la notación.
      */
-    private function parseDate(
+    private function parseDay(
         string $value,
-        NotationParserInterface&NotationFormatterInterface $notation,
+        HtmlDateNotation|Iso8601LocalDateTimeNotation $notation,
         string $tag
-    ): DateTimeImmutable {
+    ): Day {
         try {
             $date = $notation->parse($value, $this->dateContext);
         } catch (InvalidDateException $e) {
@@ -176,17 +175,7 @@ class ValidateEnvelopeJob extends AbstractJob implements JobInterface
             ], previous: $e);
         }
 
-        // Una notación de formato acepta campos con menos dígitos (`2014-8-22`).
-        if ($notation->format($date) !== $value) {
-            throw new DispatcherException([
-                'The date {date} in the envelope cover tag {tag} is not valid. {detail}',
-                'date' => $value,
-                'tag' => $tag,
-                'detail' => $notation->format($date),
-            ]);
-        }
-
-        return $date;
+        return $date instanceof DayTime ? $date->getDay() : $date;
     }
 
     /**

@@ -24,11 +24,12 @@ namespace libredte\lib\Core\Package\Billing\Component\Document\Service;
 
 use Com\Tecnick\Barcode\Barcode;
 use Derafu\Date\Contract\DateFormatterInterface;
+use Derafu\Date\ValueObject\Day;
 use Derafu\Enum\Currency;
 use Derafu\L10n\Cl\Rut\Rut;
 use Derafu\Renderer\Abstract\AbstractHandlerFormatter;
 use Derafu\Repository\Contract\RepositoryManagerInterface;
-use Derafu\Translation\Contract\TranslatableMessageInterface;
+use Derafu\Translation\Contract\TranslatableInterface;
 use Derafu\Value\ValueCaster;
 use libredte\lib\Core\Package\Billing\Component\Document\Contract\TipoDocumentoInterface;
 use libredte\lib\Core\Package\Billing\Component\Document\Entity\AduanaClausulaVenta;
@@ -78,7 +79,7 @@ class TemplateDataFormatter extends AbstractHandlerFormatter
      * Traduce un mensaje al idioma configurado, o lo entrega como texto si no
      * hay traductor.
      */
-    private function translate(TranslatableMessageInterface $message): string
+    private function translate(TranslatableInterface $message): string
     {
         return $this->translator === null
             ? (string) $message
@@ -122,7 +123,7 @@ class TemplateDataFormatter extends AbstractHandlerFormatter
             'CiudadRecep' => 'alias:CiudadOrigen',
             // Fechas largas.
             'FchEmis' => fn (string $fecha) => $this->translate(
-                $this->dateFormatter->formatDate($fecha)
+                $this->dateFormatter->formatDate(Day::fromString($fecha))
             ),
             'FchRef' => 'alias:FchEmis',
             'FchVenc' => 'alias:FchEmis',
