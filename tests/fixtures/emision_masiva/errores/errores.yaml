@@ -86,3 +86,12 @@ fchllegada_invalida.csv:
 nombre_item_faltante.csv:
   exception: BatchProcessorException
   message: 'Row 2: Missing item name.'
+tipo_cambio_invalido.csv:
+  exception: BatchProcessorException
+  message: 'Row 2: The exchange rate 950abc is not valid; it must be a number greater than 0.'
+tipo_cambio_cero.csv:
+  exception: BatchProcessorException
+  message: 'Row 2: The exchange rate 0 is not valid; it must be a number greater than 0.'
+tipo_cambio_en_pesos.csv:
+  exception: BatchProcessorException
+  message: 'Row 2: The exchange rate is indicated only for a document in a currency other than Chilean pesos (CLP).'

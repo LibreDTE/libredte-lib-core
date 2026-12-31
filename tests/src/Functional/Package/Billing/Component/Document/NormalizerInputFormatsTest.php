@@ -247,6 +247,8 @@ class NormalizerInputFormatsTest extends TestCase
 
     private const EXPORTACION = '110_factura_exportacion/110_002_otra_moneda';
 
+    private const MUESTRAS = '110_factura_exportacion/110_006_exportacion_muestras_sin_costo';
+
     /**
      * Normaliza los datos como lo hace la construcción de un documento.
      *
@@ -334,6 +336,22 @@ class NormalizerInputFormatsTest extends TestCase
         $this->assertEqualsWithDelta(50000, $normalized->requireAsNumber('Encabezado.OtraMoneda.0.MntExeOtrMnda'), 0.0001);
         $this->assertEqualsWithDelta(50000, $normalized->requireAsNumber('Encabezado.OtraMoneda.0.MntTotOtrMnda'), 0.0001);
         $this->assertEqualsWithDelta(1000, $normalized->requireAsNumber('Encabezado.OtraMoneda.0.TpoCambio'), 0.0001);
+    }
+
+    /**
+     * Las muestras sin carácter comercial (forma de pago de exportación 21)
+     * no se pagan, pero tienen un valor: el documento informa sus montos en
+     * pesos con el tipo de cambio, como cualquier exportación.
+     */
+    public function testSamplesWithoutCommercialValueKeepTheExchangeRateAndTheirAmountsInPesos(): void
+    {
+        $normalized = $this->normalize($this->exampleData(self::MUESTRAS));
+
+        $this->assertSame(21, $normalized->requireAsInt('Encabezado.IdDoc.FmaPagExp'));
+        $this->assertSame(50, $normalized->requireAsInt('Encabezado.Totales.MntExe'));
+        $this->assertEqualsWithDelta(1000, $normalized->requireAsNumber('Encabezado.OtraMoneda.0.TpoCambio'), 0.0001);
+        $this->assertEqualsWithDelta(50000, $normalized->requireAsNumber('Encabezado.OtraMoneda.0.MntExeOtrMnda'), 0.0001);
+        $this->assertEqualsWithDelta(50000, $normalized->requireAsNumber('Encabezado.OtraMoneda.0.MntTotOtrMnda'), 0.0001);
     }
 
     public function testExchangeRateOfZeroGivesZeroAmountsAndIsRemoved(): void

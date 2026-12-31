@@ -287,14 +287,24 @@ documentos:
   - Encabezado.IdDoc.TipoDTE: 110
     Encabezado.IdDoc.Folio: 1
     Encabezado.Totales.MntTotal: 380
+    Encabezado.OtraMoneda.TpoMoneda: PESO CL
+    Encabezado.OtraMoneda.TpoCambio: 950
+    Encabezado.OtraMoneda.MntExeOtrMnda: 361000
+    Encabezado.OtraMoneda.MntTotOtrMnda: 361000
   # Exportación en EUR con descuento global exento en porcentaje
   - Encabezado.IdDoc.TipoDTE: 110
     Encabezado.IdDoc.Folio: 2
     Encabezado.Totales.MntTotal: 100
+    Encabezado.OtraMoneda.TpoMoneda: PESO CL
+    Encabezado.OtraMoneda.TpoCambio: 1050.5
+    Encabezado.OtraMoneda.MntExeOtrMnda: 105050
+    Encabezado.OtraMoneda.MntTotOtrMnda: 105050
   # Exportación en USD con ID extranjero y descuento global decimal
   - Encabezado.IdDoc.TipoDTE: 110
     Encabezado.IdDoc.Folio: 3
     Encabezado.Totales.MntTotal: 50
+    Encabezado.OtraMoneda.TpoCambio: 950
+    Encabezado.OtraMoneda.MntTotOtrMnda: 47500
   # 111_001_anula_nota_credito
   - Encabezado.IdDoc.TipoDTE: 111
     Encabezado.IdDoc.Folio: 1
@@ -307,6 +317,8 @@ documentos:
   - Encabezado.IdDoc.TipoDTE: 112
     Encabezado.IdDoc.Folio: 1
     Encabezado.Totales.MntTotal: 50
+    Encabezado.OtraMoneda.TpoCambio: 950
+    Encabezado.OtraMoneda.MntTotOtrMnda: 47500
   # 112_002_corrige_texto (precio 0)
   - Encabezado.IdDoc.TipoDTE: 112
     Encabezado.IdDoc.Folio: 2

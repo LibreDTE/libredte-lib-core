@@ -254,10 +254,11 @@ class OfficialSiiExampleXmlValidationTest extends TestCase
         $documents = $envelope->getDocuments();
         $this->assertNotNull($documents);
         $this->assertCount(1, $documents);
-        $this->assertNotEmpty($envelope->getSobreEnvio()?->getRutEmisor());
-        $this->assertNotEmpty($envelope->getSobreEnvio()?->getRunMandatario());
-        $this->assertNotEmpty($envelope->getSobreEnvio()?->getRutReceptor());
-        $this->assertNotEmpty($envelope->getSobreEnvio()?->getAutorizacionDte()->getFechaResolucion());
+        $sobreEnvio = $envelope->requireSobreEnvio();
+        $this->assertNotEmpty($sobreEnvio->getRutEmisor());
+        $this->assertNotEmpty($sobreEnvio->getRunMandatario());
+        $this->assertNotEmpty($sobreEnvio->getRutReceptor());
+        $this->assertNotEmpty($sobreEnvio->getAutorizacionDte()->getFechaResolucion());
     }
 
     // Validate envelope XML schema against EnvioDTE_v10.xsd.

@@ -130,6 +130,10 @@ return [
         'No fue posible ingresar la acción "{action}" para el documento T{type}F{folio} de {company} en el RCV del SII. {detail}',
     'Currency type {currency} is not allowed; only USD, EUR and CLP are allowed.' =>
         'El tipo de moneda {currency} no está permitido, solo: USD, EUR y CLP.',
+    'The exchange rate is indicated only for a document in a currency other than Chilean pesos (CLP).' =>
+        'El tipo de cambio solo se indica en un documento en una moneda distinta del peso chileno (CLP).',
+    'The exchange rate {rate} is not valid; it must be a number greater than 0.' =>
+        'El tipo de cambio {rate} no es válido: debe ser un número mayor que 0.',
     'Digital certificate for {id} is not valid at {time}; its validity range is from {from} to {to}.' =>
         'El certificado digital de {id} no está vigente en el tiempo {time}, su rango de vigencia es del {from} al {to}.',
     'Direct access to the preview is not allowed.' =>

@@ -148,6 +148,10 @@ use libredte\lib\Core\Package\Billing\Component\Document\Exception\BatchProcesso
  *      HH:MM:SS.
  *  44. AR `FchLlegada` (10, opcional): fecha de llegada del traslado
  *      AAAA-MM-DD. Si no es válida se ignora.
+ *  45. AS `TpoCambio` (10, opcional): tipo de cambio a pesos chilenos de la
+ *      moneda de los documentos de exportación. Con él, el documento informa
+ *      sus montos en pesos (otra moneda `PESO CL`). Debe ser un número mayor
+ *      que 0 y no se indica en un documento en pesos chilenos (CLP).
  */
 abstract class AbstractSpreadsheetBatchProcessorStrategy extends AbstractStrategy implements BatchProcessorStrategyInterface
 {
@@ -327,6 +331,8 @@ abstract class AbstractSpreadsheetBatchProcessorStrategy extends AbstractStrateg
      *   - 37: Forma de pago (opcional, 1, 2 o 3).
      *   - 38: Código de impuesto adicional (opcional).
      *   - 39: Descuento global afecto (opcional, porcentaje o monto).
+     *   - 44: Tipo de cambio a pesos chilenos de la moneda de exportación
+     *     (opcional, número mayor que 0).
      * @return array<string, mixed> Estructura del documento generado.
      * @throws BatchProcessorException Si faltan datos mínimos o son inválidos.
      */
@@ -412,6 +418,28 @@ abstract class AbstractSpreadsheetBatchProcessorStrategy extends AbstractStrateg
                     0,
                     20
                 ));
+            }
+
+            // Agregar el tipo de cambio a pesos chilenos de la moneda: con él
+            // el documento informa sus montos en pesos.
+            $tipoCambio = trim($data[44] ?? '');
+            if ($tipoCambio !== '') {
+                if ($moneda === 'PESO CL') {
+                    throw new BatchProcessorException(
+                        'The exchange rate is indicated only for a document in a currency other than Chilean pesos (CLP).'
+                    );
+                }
+                $tipoCambioNumero = str_replace(',', '.', $tipoCambio);
+                if (!is_numeric($tipoCambioNumero) || (float) $tipoCambioNumero <= 0) {
+                    throw new BatchProcessorException([
+                        'The exchange rate {rate} is not valid; it must be a number greater than 0.',
+                        'rate' => $tipoCambio,
+                    ]);
+                }
+                $writer->set('Encabezado.OtraMoneda', [
+                    'TpoMoneda' => 'PESO CL',
+                    'TpoCambio' => (float) $tipoCambioNumero,
+                ]);
             }
         }
 

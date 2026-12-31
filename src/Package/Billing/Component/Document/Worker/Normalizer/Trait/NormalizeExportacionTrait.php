@@ -22,7 +22,6 @@ declare(strict_types=1);
 
 namespace libredte\lib\Core\Package\Billing\Component\Document\Worker\Normalizer\Trait;
 
-use Derafu\Array\ArrayPath;
 use Derafu\Array\ArrayWriter;
 use Derafu\Value\ValueCaster;
 use Derafu\Value\ValueType;
@@ -68,30 +67,6 @@ trait NormalizeExportacionTrait
                 $writer->set('Encabezado.IdDoc.FmaPagExp', $formas[$formaPago]);
             }
             $writer->set('Encabezado.IdDoc.FmaPago', null);
-        }
-
-        // Si es entrega gratuita se coloca el tipo de cambio en CLP en 0 para
-        // que total sea 0.
-        $fmaPagExp = $writer->getReader()->get('Encabezado.IdDoc.FmaPagExp', ValueType::mixed());
-        $otraMoneda = $writer->getReader()->get('Encabezado.OtraMoneda', ValueType::mixed());
-        if (
-            !empty($fmaPagExp)
-            && $fmaPagExp == 21
-            && !empty($otraMoneda)
-        ) {
-            // Una sola moneda se decodifica como un arreglo y no como una
-            // lista, se normaliza siempre a una lista.
-            $data = ArrayPath::wrap($data, 'Encabezado.OtraMoneda');
-            $monedas = $writer->getReader()->get(
-                'Encabezado.OtraMoneda',
-                ValueType::arrayOf(ValueType::map()),
-                []
-            );
-            foreach ($monedas as $key => $moneda) {
-                if (($moneda['TpoMoneda'] ?? null) === 'PESO CL') {
-                    $writer->set('Encabezado.OtraMoneda.' . $key . '.TpoCambio', 0);
-                }
-            }
         }
 
         // Actualizar los datos normalizados.

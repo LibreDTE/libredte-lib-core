@@ -370,6 +370,10 @@ class DocumentOkExamplesEndToEndTest extends TestCase
             $caseName
         );
 
+        // Assert the amounts in pesos that the document gives are the ones
+        // that it declares.
+        $this->assertAmountsInPesos($document, $caseName);
+
         // Get the DTE XML.
         $dteDocument = $bag->getDocument();
         $this->assertNotNull($dteDocument);
@@ -396,6 +400,47 @@ class DocumentOkExamplesEndToEndTest extends TestCase
         $pdf = (string) $this->renderer->render($bag);
         $this->assertNotEmpty($pdf);
         file_put_contents($file . '.pdf', $pdf);
+    }
+
+    /**
+     * The amounts in pesos of a document (the ones that books and reports
+     * use) are the ones that the document declares: its totals when it is in
+     * pesos, and the conversion to pesos of `OtraMoneda` when it is in another
+     * currency (only the exempt amount and the total: a document in another
+     * currency is an export, which is exempt).
+     */
+    private function assertAmountsInPesos(DocumentInterface $document, string $caseName): void
+    {
+        $data = ArrayReader::fromArray($document->getData(), $caseName);
+        $amount = static fn (ArrayReader $reader, string $key): ?int => $reader->getAsNumber($key) === null
+            ? null
+            : (int) round($reader->requireAsNumber($key))
+        ;
+
+        $totales = $data->requireReader('Encabezado.Totales');
+        if ($document->getMoneda() === 'PESO CL') {
+            $this->assertSame($amount($totales, 'MntExe'), $document->getExento(), $caseName . ': exempt amount.');
+            $this->assertSame($amount($totales, 'MntNeto'), $document->getNeto(), $caseName . ': net amount.');
+            $this->assertSame($amount($totales, 'IVA'), $document->getIVA(), $caseName . ': VAT.');
+            $this->assertSame($amount($totales, 'MntTotal'), $document->getTotal(), $caseName . ': total.');
+
+            return;
+        }
+
+        $pesos = null;
+        $otrasMonedas = $data->requireArray('Encabezado.OtraMoneda');
+        foreach (isset($otrasMonedas['TpoMoneda']) ? [$otrasMonedas] : $otrasMonedas as $otraMoneda) {
+            $otraMoneda = ArrayReader::fromValue($otraMoneda, $caseName . ': OtraMoneda');
+            if ($otraMoneda->getString('TpoMoneda') === 'PESO CL') {
+                $pesos = $otraMoneda;
+            }
+        }
+        $this->assertNotNull($pesos, $caseName . ': the conversion to pesos.');
+        // An exempt amount of 0 has nothing to convert, and the document does
+        // not declare it in pesos.
+        $exento = $amount($pesos, 'MntExeOtrMnda') ?? ($amount($totales, 'MntExe') === 0 ? 0 : null);
+        $this->assertSame($exento, $document->getExento(), $caseName . ': exempt amount in pesos.');
+        $this->assertSame($amount($pesos, 'MntTotOtrMnda'), $document->getTotal(), $caseName . ': total in pesos.');
     }
 
     /**

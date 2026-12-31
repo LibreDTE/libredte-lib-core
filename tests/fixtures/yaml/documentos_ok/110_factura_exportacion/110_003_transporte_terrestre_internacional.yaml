@@ -24,13 +24,22 @@ Encabezado:
     CiudadOrigen: Santa Cruz
   Receptor:
     RUTRecep: 55555555-5
-    RznSocRecep: Jackie Chan
-    DirRecep: Calle 432
-    CiudadRecep: Hong Kong
+    RznSocRecep: Importadora Ejemplo S.A.
+    Extranjero:
+      # NumId: Número de identificación del receptor extranjero, otorgado por
+      #        la administración tributaria de su país, con guiones y dígito
+      #        verificador. - Largo máx: 20 - Tipo: ALFA.
+      NumId: 30-12345678-9
+      # Nacionalidad: Código del país según la tabla de países de Aduana
+      #               (224: Argentina).
+      Nacionalidad: 224
+    GiroRecep: Importación de muebles
+    DirRecep: Calle Ejemplo 1234
+    CiudadRecep: Mendoza
   Transporte:
-    DirDest: Calle 123, Hong Kong, China
+    DirDest: Calle Ejemplo 1234
     # CiudadDest: Ciudad de destino. - Largo máx: 20 - Tipo: ALFA.
-    CiudadDest: Hong Kong
+    CiudadDest: Mendoza
     # Aduana: Sub-área transporte de aduana.
     Aduana:
       # CodModVenta: Corresponde a la vía de transporte donde se envía la
@@ -41,7 +50,7 @@ Encabezado:
       TotBultos: 54
       # Código del país de receptor extranjero de la mercadería, según tabla de
       # Países aduana. - Largo máx: 3 - Tipo: NÚM.
-      CodPaisRecep: 342
+      CodPaisRecep: 224
   Totales:
     TpoMoneda: DOLAR USA
   OtraMoneda:

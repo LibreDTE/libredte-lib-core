@@ -84,12 +84,8 @@ class EstandarFormDocumentosOkCoverageTest extends TestCase
         // pair per item for the discount.
         '033_023_item_descuento_monto_y_recargo_porcentaje',
 
-        // The document needs an exchange rate of 0 (a free delivery in CLP)
-        // and Encabezado.Transporte.Aduana.CodModVenta. The form reads
-        // TpoCambio only when it is not empty
-        // (EstandarParserStrategy::addExportData()), so a rate of 0 cannot be
-        // submitted, and it has no field for the sales modality of the
-        // customs data (see 110_003).
+        // Uses Encabezado.Transporte.Aduana.CodModVenta: the form has no
+        // field for the sales modality of the customs data (see 110_003).
         '110_006_exportacion_muestras_sin_costo',
     ];
 

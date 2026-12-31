@@ -17,7 +17,7 @@ Encabezado:
     # Extranjero: Información de receptor extranjero
     Extranjero:
       # Nacionalidad: Corresponde al código de nacionalidad del extranjero.
-      Nacionalidad: 225
+      Nacionalidad: 342
     GiroRecep: Particular
     DirRecep: Calle 123, Hong Kong, China
   Totales:
