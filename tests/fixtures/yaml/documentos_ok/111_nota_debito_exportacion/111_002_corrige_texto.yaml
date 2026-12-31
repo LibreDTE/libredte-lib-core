@@ -2,7 +2,9 @@ Encabezado:
   IdDoc:
     TipoDTE: 111
     Folio: 2
-    IndServicio: 4
+    # IndServicio: El mismo de la nota de crédito que corrige (5: transporte
+    #              terrestre internacional).
+    IndServicio: 5
   Emisor:
     RUTEmisor: 76192083-9
     RznSoc: SASCO SpA

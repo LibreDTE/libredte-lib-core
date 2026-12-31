@@ -2,7 +2,8 @@ Encabezado:
   IdDoc:
     TipoDTE: 110
     Folio: 5
-    IndServicio: 4
+    # IndServicio: Código 3 indica servicios calificados como tal por Aduana.
+    IndServicio: 3
   Emisor:
     RUTEmisor: 76192083-9
     RznSoc: SASCO SpA
@@ -21,7 +22,7 @@ Encabezado:
       # Nacionalidad: Código del país según la tabla de países de Aduana
       #               (220: Brasil).
       Nacionalidad: 220
-    GiroRecep: Consultoría
+    GiroRecep: Comercio y servicios
     DirRecep: Rua Exemplo 100, São Paulo, Brasil
   Totales:
     TpoMoneda: DOLAR USA
