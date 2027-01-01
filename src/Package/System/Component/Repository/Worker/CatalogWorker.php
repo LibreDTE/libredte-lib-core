@@ -68,31 +68,7 @@ class CatalogWorker extends AbstractWorker implements CatalogWorkerInterface
 
             ## Cómo se usa
 
-            No recibe parámetros. Cada elemento de la respuesta es el identificador de un repositorio, que se envía como `repository` a `system.repository.catalog::find`, `find_all`, `find_by`, `find_one_by` y `count`.
-
-            ## Repositorios
-
-            Todos los identificadores empiezan con `libredte\lib\Core\Package\Billing\Component\Document\`; la columna indica el resto.
-
-            | Repositorio | Contenido | Campos |
-            |---|---|---|
-            | `Contract\TipoDocumentoInterface` | Tipos de documento (códigos del SII) | `codigo`, `nombre`, `nombre_corto`, `categoria`, `operacion`, `es_electronico`, `se_envia_al_sii`, `disponible_en_compras`, `disponible_en_ventas`, `es_cedible`, `es_exento`, `es_boleta`, `es_exportacion`, `es_guia_despacho` |
-            | `Entity\Comuna` | Comunas de Chile | `codigo` (texto), `nombre`, `direccion_regional` |
-            | `Entity\FormaPago` | Formas de pago | `codigo`, `glosa` |
-            | `Entity\FormaPagoExportacion` | Formas de pago de exportación | `codigo`, `glosa` |
-            | `Entity\MedioPago` | Medios de pago | `codigo` (texto), `glosa` |
-            | `Entity\Traslado` | Tipos de traslado | `codigo`, `glosa` |
-            | `Entity\ImpuestoAdicionalRetencion` | Impuestos adicionales y retenciones | `codigo`, `tipo`, `glosa`, `tasa` |
-            | `Entity\TagXml` | Etiquetas XML de los documentos | `codigo` (texto), `glosa`, `entity` |
-            | `Entity\AduanaClausulaVenta` | Cláusulas de venta de aduana | `codigo`, `glosa` |
-            | `Entity\AduanaFormaPago` | Formas de pago de aduana | `codigo`, `glosa` |
-            | `Entity\AduanaModalidadVenta` | Modalidades de venta de aduana | `codigo`, `glosa` |
-            | `Entity\AduanaMoneda` | Monedas de aduana | `codigo`, `glosa`, `codigo_iso` |
-            | `Entity\AduanaPais` | Países de aduana | `codigo`, `glosa`, `codigo_iso` |
-            | `Entity\AduanaPuerto` | Puertos de aduana | `codigo`, `glosa` |
-            | `Entity\AduanaTipoBulto` | Tipos de bulto de aduana | `codigo`, `glosa` |
-            | `Entity\AduanaTransporte` | Vías de transporte de aduana | `codigo`, `glosa` |
-            | `Entity\AduanaUnidad` | Unidades de aduana | `codigo`, `glosa` |
+            No recibe parámetros. Cada elemento de la respuesta es el identificador de un repositorio, que se envía como `repository` a `system.repository.catalog::find`, `find_all`, `find_by`, `find_one_by` y `count`. Los campos de los registros de cada repositorio son los que entregan esas operaciones.
             MD,
         results: [
             'success' => [
@@ -123,7 +99,7 @@ class CatalogWorker extends AbstractWorker implements CatalogWorkerInterface
 
             ## Cómo se usa
 
-            Se envía `repository` y el `id` (el campo `codigo` del registro). Los campos de la respuesta dependen del repositorio; se describen en `system.repository.catalog::list`.
+            Se envía `repository` y el `id` (el campo `codigo` del registro). Los campos de la respuesta dependen del repositorio.
 
             Si el código no existe, la mayoría de los repositorios responde `null`. Hay dos excepciones: las comunas (`Entity\Comuna`) y los impuestos adicionales y retenciones (`Entity\ImpuestoAdicionalRetencion`) devuelven un registro construido solo con ese código, sin los demás datos (en las comunas, con `nombre` igual al código). Para saber con certeza si un código existe, en cualquier repositorio, conviene usar `system.repository.catalog::find_one_by` o `system.repository.catalog::count`.
             MD,
