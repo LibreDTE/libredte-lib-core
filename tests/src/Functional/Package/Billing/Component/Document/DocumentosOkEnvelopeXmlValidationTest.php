@@ -55,9 +55,11 @@ use libredte\lib\Core\Package\Billing\Component\TradingParties\Entity\Receptor;
 use libredte\lib\Core\Package\Billing\Component\TradingParties\Factory\EmisorFactory;
 use libredte\lib\Core\Package\Billing\Component\TradingParties\Factory\ReceptorFactory;
 use libredte\lib\Core\PackageRegistry;
+use libredte\lib\Core\Provider\RepositorySourceProvider;
 use libredte\lib\Tests\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\UsesClass;
 
 /**
  * Validation of XML documents generated for production with other billing
@@ -88,6 +90,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 #[CoversClass(EmisorFactory::class)]
 #[CoversClass(Receptor::class)]
 #[CoversClass(ReceptorFactory::class)]
+#[UsesClass(RepositorySourceProvider::class)]
 class DocumentosOkEnvelopeXmlValidationTest extends TestCase
 {
     // Worker with services for DTE interface XML (document envelopes,

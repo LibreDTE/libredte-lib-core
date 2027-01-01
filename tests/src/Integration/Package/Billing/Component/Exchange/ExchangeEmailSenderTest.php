@@ -152,10 +152,17 @@ final class ExchangeEmailSenderTest extends AbstractExchangeMailTestCase
         $mailbox = new Mailbox(self::server()->imapDsn(), 'beto', GreenMailServer::PASSWORD);
         $subjects = [];
         $texts = [];
-        foreach ($mailbox->searchMailbox('ALL') as $id) {
-            $mail = $mailbox->getMail($id, markAsSeen: false);
-            $subjects[] = ValueCaster::requireString((string) $mail->getSubject());
-            $texts[] = trim(ValueCaster::requireString($mail->getTextBody()));
+        try {
+            foreach ($mailbox->searchMailbox('ALL') as $id) {
+                $mail = $mailbox->getMail($id, markAsSeen: false);
+                $subjects[] = ValueCaster::requireString((string) $mail->getSubject());
+                $texts[] = trim(ValueCaster::requireString($mail->getTextBody()));
+            }
+        } finally {
+            // The connection is closed here: the IMAP client lives until the
+            // end of the process, and by then the server of the test class
+            // is stopped, so its logout would write to a closed connection.
+            $mailbox->disconnect();
         }
         sort($subjects);
 
