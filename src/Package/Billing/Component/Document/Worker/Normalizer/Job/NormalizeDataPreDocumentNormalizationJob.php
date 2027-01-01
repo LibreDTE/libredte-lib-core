@@ -362,6 +362,14 @@ class NormalizeDataPreDocumentNormalizationJob extends AbstractJob implements Jo
 
         // Si la comuna es un número se asume que es el código oficial.
         $this->normalizeComuna($writer, 'Encabezado.Receptor.CmnaRecep');
+
+        // Los datos del receptor extranjero, si vienen, quedan en el orden del
+        // esquema del SII.
+        $data = ArrayPath::orderKeys(
+            $data,
+            ['NumId', 'Nacionalidad'],
+            'Encabezado.Receptor.Extranjero'
+        );
     }
 
     /**

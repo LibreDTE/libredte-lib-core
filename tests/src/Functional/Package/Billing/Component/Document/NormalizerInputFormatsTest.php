@@ -23,6 +23,8 @@ declare(strict_types=1);
 namespace libredte\lib\Tests\Functional\Package\Billing\Component\Document;
 
 use Derafu\Array\ArrayReader;
+use DOMDocument;
+use DOMElement;
 use libredte\lib\Core\Application;
 use libredte\lib\Core\Package\Billing\BillingPackage;
 use libredte\lib\Core\Package\Billing\Component\Document\Abstract\AbstractBuilderStrategy;
@@ -249,6 +251,8 @@ class NormalizerInputFormatsTest extends TestCase
 
     private const MUESTRAS = '110_factura_exportacion/110_006_exportacion_muestras_sin_costo';
 
+    private const RECEPTOR_EXTRANJERO = '110_factura_exportacion/110_003_transporte_terrestre_internacional';
+
     /**
      * Normaliza los datos como lo hace la construcción de un documento.
      *
@@ -373,6 +377,70 @@ class NormalizerInputFormatsTest extends TestCase
 
         $this->assertSame('DOLAR USA', $normalized->requireString('Encabezado.Totales.TpoMoneda'));
         $this->assertNull($normalized->getString('Encabezado.OtraMoneda'));
+    }
+
+    // Receptor extranjero.
+
+    public function testForeignReceiverDataFollowsTheOrderOfTheSchema(): void
+    {
+        $data = $this->modifiedExample(self::RECEPTOR_EXTRANJERO, [
+            'Encabezado.Receptor.Extranjero' => ['Nacionalidad' => 224, 'NumId' => '30-12345678-9'],
+        ]);
+
+        $normalized = $this->normalize($data);
+
+        $this->assertSame(
+            ['NumId' => '30-12345678-9', 'Nacionalidad' => 224],
+            $normalized->requireMap('Encabezado.Receptor.Extranjero')
+        );
+    }
+
+    public function testForeignReceiverKeepsOnlyTheDataThatItHas(): void
+    {
+        $data = $this->modifiedExample(self::RECEPTOR_EXTRANJERO, [
+            'Encabezado.Receptor.Extranjero' => ['Nacionalidad' => 224],
+        ]);
+
+        $normalized = $this->normalize($data);
+
+        $this->assertSame(['Nacionalidad' => 224], $normalized->requireMap('Encabezado.Receptor.Extranjero'));
+    }
+
+    public function testReceiverWithoutForeignDataHasNoExtranjero(): void
+    {
+        $data = $this->modifiedExample(self::RECEPTOR_EXTRANJERO, remove: ['Encabezado.Receptor.Extranjero']);
+
+        $normalized = $this->normalize($data);
+
+        $this->assertNull($normalized->getMap('Encabezado.Receptor.Extranjero'));
+    }
+
+    public function testForeignReceiverGivenInAnotherOrderBuildsAValidDocument(): void
+    {
+        $data = $this->modifiedExample(self::RECEPTOR_EXTRANJERO, [
+            'Encabezado.Receptor.Extranjero' => ['Nacionalidad' => 224, 'NumId' => '30-12345678-9'],
+        ]);
+        $bag = $this->buildBag(self::RECEPTOR_EXTRANJERO, $data);
+
+        Application::getInstance()
+            ->getPackageRegistry()
+            ->getBillingPackage()
+            ->getDocumentComponent()
+            ->getValidatorWorker()
+            ->validateSchema($bag)
+        ;
+
+        $xml = new DOMDocument();
+        $xml->loadXML($bag->requireDocument()->saveXml());
+        $extranjero = $xml->getElementsByTagName('Extranjero')->item(0);
+        $this->assertNotNull($extranjero);
+        $children = [];
+        foreach ($extranjero->childNodes as $child) {
+            if ($child instanceof DOMElement) {
+                $children[$child->nodeName] = $child->textContent;
+            }
+        }
+        $this->assertSame(['NumId' => '30-12345678-9', 'Nacionalidad' => '224'], $children);
     }
 
     // Impuestos adicionales y retenciones.
