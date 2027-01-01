@@ -87,6 +87,10 @@ class EstandarFormDocumentosOkCoverageTest extends TestCase
         // Uses Encabezado.Transporte.Aduana.CodModVenta: the form has no
         // field for the sales modality of the customs data (see 110_003).
         '110_006_exportacion_muestras_sin_costo',
+        // Gives the amount of CredEC. In the form CredEC is only a mark
+        // (EstandarParserStrategy::addConstructionCompany() sets it to `true`
+        // so the credit is calculated, see 033_021), never an amount.
+        '033_026_constructora_credito_especial_monto',
     ];
 
     public function testAllFormEstandarCasesExistInDocumentosOk(): void
